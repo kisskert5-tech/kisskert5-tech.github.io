@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>SHADOW & WHISPER</title>
 
 <style>
@@ -13,220 +14,385 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     min-height: 100vh;
     background: #000;
-    color: white;
+    color: #fff;
     font-family: Arial, sans-serif;
     overflow-x: hidden;
 }
 
-/* Основной фон */
+/* ФОНОВОЕ ИЗОБРАЖЕНИЕ */
 .background {
     position: fixed;
     inset: 0;
-    background:
-        linear-gradient(to right,
-            transparent 40%,
-            rgba(0,0,0,0.35) 100%),
-        url("background.jpg") center center / cover no-repeat;
+    background-image:
+        linear-gradient(
+            to right,
+            rgba(0,0,0,0.02) 35%,
+            rgba(0,0,0,0.35) 100%
+        ),
+        url("./Picsart_26-12-24_20-58-16-876.png");
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
     z-index: -2;
 }
 
-/* Правая панель */
+/* ПРАВАЯ ПАНЕЛЬ */
 .menu-panel {
     position: relative;
     margin-left: auto;
-    width: 48%;
+    width: 49%;
     min-height: 100vh;
-    padding: 25px 20px;
+    padding: 20px 15px;
+
     background:
-        radial-gradient(#777 0.6px, transparent 0.8px),
+        radial-gradient(
+            #777 0.6px,
+            transparent 0.8px
+        ),
         rgba(0,0,0,0.78);
+
     background-size: 4px 4px, auto;
-    border-left: 1px solid rgba(255,255,255,0.2);
+
+    border-left: 1px solid rgba(255,255,255,0.25);
     backdrop-filter: blur(3px);
 }
 
-/* Шапка */
+/* ШАПКА */
 .header {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid rgba(255,255,255,0.35);
+    padding-bottom: 15px;
+
+    border-bottom: 1px solid
+        rgba(255,255,255,0.4);
 }
 
+/* АВАТАР */
 .avatar {
     width: 85px;
     height: 85px;
+
     border-radius: 50%;
     object-fit: cover;
+
     border: 2px solid white;
     filter: grayscale(100%);
 }
 
+/* НАЗВАНИЕ */
 .site-title {
-    font-size: clamp(20px, 3vw, 35px);
+    font-size: clamp(17px, 3vw, 35px);
     font-weight: 900;
     font-style: italic;
     letter-spacing: 2px;
     line-height: 1.15;
 }
 
-/* Список меню */
+/* МЕНЮ */
 .menu {
     display: flex;
     flex-direction: column;
     margin-top: 15px;
 }
 
+/* ПУНКТЫ МЕНЮ */
 .menu-item {
     display: flex;
     align-items: center;
-    gap: 22px;
-    min-height: 110px;
-    padding: 15px;
-    text-decoration: none;
+    gap: 18px;
+
+    min-height: 105px;
+    padding: 12px;
+
     color: white;
-    font-size: clamp(17px, 2vw, 25px);
+    text-decoration: none;
+
+    font-size: clamp(13px, 2vw, 25px);
     font-weight: bold;
     letter-spacing: 1px;
+
     border: 1px solid transparent;
-    border-bottom: 1px solid rgba(255,255,255,0.08);
-    transition: 0.3s ease;
+    border-bottom: 1px solid
+        rgba(255,255,255,0.08);
+
+    transition: all 0.3s ease;
 }
 
+/* АНИМАЦИЯ */
 .menu-item:hover {
     background: rgba(255,255,255,0.13);
-    border: 1px solid rgba(255,255,255,0.6);
+
+    border: 1px solid
+        rgba(255,255,255,0.6);
+
     transform: translateX(-5px);
 }
 
-/* Иконки */
+/* ИКОНКИ */
 .menu-icon {
-    width: 55px;
-    height: 55px;
+    width: 52px;
+    height: 52px;
+
     flex-shrink: 0;
+
     fill: white;
     stroke: white;
     stroke-width: 1.8;
 }
 
-/* Адаптация для телефона */
+/* СЕКЦИИ */
+.content-section {
+    min-height: 250px;
+    padding: 35px 20px;
+
+    color: white;
+    background: rgba(0,0,0,0.9);
+
+    border-top: 1px solid
+        rgba(255,255,255,0.3);
+}
+
+.content-section h2 {
+    margin-bottom: 15px;
+    font-size: 23px;
+    font-style: italic;
+}
+
+.content-section p {
+    color: #ccc;
+    line-height: 1.6;
+}
+
+/* ТЕЛЕФОНЫ */
 @media (max-width: 600px) {
+
     .menu-panel {
-        width: 50%;
-        padding: 15px 8px;
+        width: 52%;
+        padding: 15px 7px;
     }
 
     .header {
-        gap: 8px;
+        gap: 7px;
+        padding-bottom: 12px;
     }
 
     .avatar {
-        width: 65px;
-        height: 65px;
+        width: 58px;
+        height: 58px;
     }
 
     .site-title {
-        font-size: 19px;
-        letter-spacing: 1px;
+        font-size: 17px;
+        letter-spacing: 0.5px;
     }
 
     .menu-item {
-        min-height: 90px;
-        gap: 10px;
-        padding: 8px 5px;
-        font-size: 14px;
+        min-height: 88px;
+        gap: 9px;
+        padding: 7px 4px;
+
+        font-size: clamp(11px, 3vw, 15px);
         letter-spacing: 0;
     }
 
     .menu-icon {
-        width: 38px;
-        height: 38px;
+        width: 35px;
+        height: 35px;
     }
 }
+
+/* ОЧЕНЬ УЗКИЕ ЭКРАНЫ */
+@media (max-width: 360px) {
+    .menu-panel {
+        width: 57%;
+    }
+
+    .avatar {
+        width: 48px;
+        height: 48px;
+    }
+
+    .site-title {
+        font-size: 14px;
+    }
+
+    .menu-item {
+        font-size: 11px;
+        gap: 6px;
+    }
+
+    .menu-icon {
+        width: 30px;
+        height: 30px;
+    }
+}
+
 </style>
 </head>
 
 <body>
 
+<!-- ФОН -->
 <div class="background"></div>
 
+<!-- ОСНОВНАЯ ПАНЕЛЬ -->
 <main class="menu-panel">
 
+    <!-- ШАПКА -->
     <header class="header">
-        <img src="avatar.jpg" class="avatar" alt="Аватар">
+
+        <img
+            src="./IMG_20261224_211438.png"
+            class="avatar"
+            alt="Avatar"
+        >
+
         <div class="site-title">
             SHADOW &<br>
             WHISPER
         </div>
+
     </header>
 
+    <!-- МЕНЮ -->
     <nav class="menu">
 
+        <!-- ABOUT US -->
         <a href="#about" class="menu-item">
+
             <svg class="menu-icon" viewBox="0 0 24 24">
                 <path d="M3 11L12 3L21 11V21H14V14H10V21H3Z"/>
             </svg>
+
             ABOUT US
+
         </a>
 
+        <!-- ADMINS -->
         <a href="#admins" class="menu-item">
+
             <svg class="menu-icon" viewBox="0 0 24 24">
                 <circle cx="12" cy="7" r="4"/>
                 <path d="M4 21V19C4 14 8 12 12 12C16 12 20 14 20 19V21Z"/>
             </svg>
+
             ADMINS
+
         </a>
 
+        <!-- TRAINEESHIP -->
         <a href="#traineeship" class="menu-item">
+
             <svg class="menu-icon" viewBox="0 0 24 24">
                 <circle cx="9" cy="7" r="4"/>
                 <path d="M2 21V19C2 15 5 13 9 13C13 13 16 15 16 19V21Z"/>
                 <circle cx="19" cy="18" r="4"/>
                 <path d="M17 18H21M19 16V20"/>
             </svg>
+
             TRAINEESHIP
+
         </a>
 
+        <!-- RULES -->
         <a href="#rules" class="menu-item">
+
             <svg class="menu-icon" viewBox="0 0 24 24">
                 <path d="M3 10V14H7L17 20V4L7 10Z"/>
                 <path d="M7 14L9 21H12L10 16"/>
                 <path d="M19 9L22 7M19 15L22 17M19 12H23"/>
             </svg>
+
             RULES
+
         </a>
 
+        <!-- PATENT -->
         <a href="#patent" class="menu-item">
+
             <svg class="menu-icon" viewBox="0 0 24 24">
                 <path d="M9 2H15L14 8H10Z"/>
                 <path d="M10 8V13L5 18V21H19V18L14 13V8"/>
                 <path d="M8 16H16"/>
             </svg>
+
             PATENT
+
         </a>
 
-        <a href="https://t.me/" target="_blank" class="menu-item">
+        <!-- TELEGRAM -->
+        <a
+            href="https://t.me/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="menu-item"
+        >
+
             <svg class="menu-icon" viewBox="0 0 24 24">
                 <path d="M22 3L2 11L10 14L13 22L22 3Z"/>
                 <path d="M10 14L22 3"/>
             </svg>
+
             TELEGRAM
+
         </a>
 
+        <!-- ANON -->
         <a href="#anon" class="menu-item">
+
             <svg class="menu-icon" viewBox="0 0 24 24">
                 <path d="M4 17L17 4L21 8L8 21H4Z"/>
                 <path d="M14 7L18 11"/>
             </svg>
+
             ANON
+
         </a>
 
     </nav>
+
 </main>
+
+<!-- РАЗДЕЛЫ САЙТА -->
+
+<section id="about" class="content-section">
+    <h2>ABOUT US</h2>
+    <p>Welcome to SHADOW & WHISPER.</p>
+</section>
+
+<section id="admins" class="content-section">
+    <h2>ADMINS</h2>
+    <p>Information about our administration.</p>
+</section>
+
+<section id="traineeship" class="content-section">
+    <h2>TRAINEESHIP</h2>
+    <p>Join our team.</p>
+</section>
+
+<section id="rules" class="content-section">
+    <h2>RULES</h2>
+    <p>Our community rules.</p>
+</section>
+
+<section id="patent" class="content-section">
+    <h2>PATENT</h2>
+    <p>Project information and copyright.</p>
+</section>
+
+<section id="anon" class="content-section">
+    <h2>ANON</h2>
+    <p>Anonymous messages.</p>
+</section>
 
 </body>
 </html>
