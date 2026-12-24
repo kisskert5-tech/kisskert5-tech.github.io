@@ -26,7 +26,7 @@ body {
     font-family: 'Montserrat', sans-serif;
 }
 
-/* ФОНОВОЕ ИЗОБРАЖЕНИЕ */
+/* ФОН */
 
 .background {
     position: fixed;
@@ -43,11 +43,11 @@ body {
         url("./IMG_20261224_211438.png");
 
     background-size: cover;
-    background-position: center center;
+    background-position: center;
     background-repeat: no-repeat;
 }
 
-/* ПРАВАЯ ПАНЕЛЬ */
+/* ПАНЕЛЬ */
 
 .panel {
     position: relative;
@@ -66,7 +66,7 @@ body {
             rgba(0,0,0,0.55)
         );
 
-    backdrop-filter: blur(3px);
+    backdrop-filter: blur(5px);
     -webkit-backdrop-filter: blur(5px);
 
     border: 2px solid rgba(255,255,255,0.8);
@@ -75,7 +75,7 @@ body {
     overflow: hidden;
 }
 
-/* ДЕКОРАТИВНЫЕ ПОЛОСЫ */
+/* ПОЛОСКИ СВЕРХУ */
 
 .top-lines {
     position: absolute;
@@ -86,7 +86,6 @@ body {
 }
 
 .top-lines span {
-    display: block;
     width: 17px;
     height: 7px;
     background: white;
@@ -103,7 +102,7 @@ body {
     margin-bottom: 20px;
 }
 
-/* АВАТАРКА */
+/* АВАТАР */
 
 .avatar {
     width: clamp(75px, 11vw, 135px);
@@ -114,7 +113,6 @@ body {
 
     border: 3px solid white;
     box-shadow: 0 0 16px rgba(255,255,255,0.5);
-
     filter: grayscale(100%);
 }
 
@@ -141,7 +139,7 @@ body {
     align-items: center;
     gap: 13px;
 
-    margin: 15px 0 12px;
+    margin: 15px 0 18px;
 
     font-size: clamp(9px, 1.4vw, 15px);
     letter-spacing: 5px;
@@ -156,7 +154,7 @@ body {
     flex: 1;
 }
 
-/* КНОПКИ */
+/* МЕНЮ */
 
 .menu {
     display: flex;
@@ -194,7 +192,7 @@ body {
     transition: 0.3s ease;
 }
 
-/* ЭФФЕКТ НАВЕДЕНИЯ */
+/* НАВЕДЕНИЕ */
 
 .menu-item:hover {
     transform: translateX(5px) scale(1.015);
@@ -226,7 +224,7 @@ body {
     stroke-linejoin: round;
 }
 
-/* РАЗДЕЛИТЕЛЬ В КНОПКАХ */
+/* РАЗДЕЛИТЕЛИ */
 
 .separator {
     width: 2px;
@@ -236,7 +234,7 @@ body {
     margin: 0 25px;
 }
 
-/* ТЕКСТ КНОПОК */
+/* ТЕКСТ */
 
 .menu-text {
     font-size: clamp(13px, 2vw, 23px);
@@ -245,7 +243,7 @@ body {
     white-space: nowrap;
 }
 
-/* СТРЕЛКА */
+/* СТРЕЛКИ */
 
 .arrow {
     margin-left: auto;
@@ -258,7 +256,7 @@ body {
     transform: translateX(5px);
 }
 
-/* ДЕКОРАТИВНЫЕ ВОЛНЫ */
+/* ВОЛНЫ */
 
 .waves {
     position: relative;
@@ -272,7 +270,6 @@ body {
 .waves svg {
     width: 100%;
     height: auto;
-    overflow: visible;
 }
 
 .waves path {
@@ -282,7 +279,7 @@ body {
     stroke-linecap: round;
 }
 
-/* НИЖНИЕ ПОЛОСЫ */
+/* ПОЛОСКИ СНИЗУ */
 
 .bottom-lines {
     position: absolute;
@@ -299,7 +296,7 @@ body {
     transform: skew(-35deg);
 }
 
-/* СЕКЦИИ */
+/* РАЗДЕЛЫ */
 
 .content-section {
     min-height: 300px;
@@ -356,11 +353,7 @@ body {
         letter-spacing: 2px;
         gap: 5px;
         font-size: 8px;
-        margin: 20px 0;
-    }
-
-    .star-divider {
-        margin-bottom: 22px;
+        margin: 15px 0 12px;
     }
 
     .menu {
@@ -448,14 +441,12 @@ body {
         <span></span>
     </div>
 
-    <!-- ШАПКА -->
-
     <header class="header">
 
         <img
             src="./Picsart_26-12-24_20-58-16-876.png"
             class="avatar"
-            alt="SHADOW avatar"
+            alt="Avatar"
         >
 
         <div class="brand">
@@ -468,18 +459,11 @@ body {
         PERSONAL WEBSITE
     </div>
 
-    <div class="star-divider">
-        <span class="star">✦</span>
-    </div>
-
-    <!-- МЕНЮ -->
+    <!-- МЕНЮ БЕЗ ЗВЕЗДЫ -->
 
     <nav class="menu">
 
-        <!-- ABOUT US -->
-
         <a href="#about" class="menu-item">
-
             <div class="icon">
                 <svg viewBox="0 0 24 24">
                     <path d="M2 11L12 2L22 11"/>
@@ -487,36 +471,24 @@ body {
                     <path d="M9 21V14H15V21"/>
                 </svg>
             </div>
-
             <div class="separator"></div>
-
             <span class="menu-text">ABOUT US</span>
             <span class="arrow">›</span>
-
         </a>
 
-        <!-- ADMINS -->
-
         <a href="#admins" class="menu-item">
-
             <div class="icon">
                 <svg viewBox="0 0 24 24">
                     <circle cx="12" cy="7" r="4"/>
                     <path d="M4 21V19C4 15 7 12 12 12C17 12 20 15 20 19V21Z"/>
                 </svg>
             </div>
-
             <div class="separator"></div>
-
             <span class="menu-text">ADMINS</span>
             <span class="arrow">›</span>
-
         </a>
 
-        <!-- TRAINEESHIP -->
-
         <a href="#traineeship" class="menu-item">
-
             <div class="icon">
                 <svg viewBox="0 0 24 24">
                     <circle cx="9" cy="7" r="4"/>
@@ -525,18 +497,12 @@ body {
                     <path d="M19 15.5V20.5M16.5 18H21.5"/>
                 </svg>
             </div>
-
             <div class="separator"></div>
-
             <span class="menu-text">TRAINEESHIP</span>
             <span class="arrow">›</span>
-
         </a>
 
-        <!-- RULES -->
-
         <a href="#rules" class="menu-item">
-
             <div class="icon">
                 <svg viewBox="0 0 24 24">
                     <path d="M2 9V15H7L17 21V3L7 9Z"/>
@@ -544,18 +510,12 @@ body {
                     <path d="M19 8L22 6M19 16L22 18M20 12H23"/>
                 </svg>
             </div>
-
             <div class="separator"></div>
-
             <span class="menu-text">RULES</span>
             <span class="arrow">›</span>
-
         </a>
 
-        <!-- PATENT -->
-
         <a href="#patent" class="menu-item">
-
             <div class="icon">
                 <svg viewBox="0 0 24 24">
                     <path d="M9 2H15L14 8H10Z"/>
@@ -563,41 +523,25 @@ body {
                     <path d="M12 13V22"/>
                 </svg>
             </div>
-
             <div class="separator"></div>
-
             <span class="menu-text">PATENT</span>
             <span class="arrow">›</span>
-
         </a>
 
-        <!-- TELEGRAM -->
-
-        <a
-            href="https://t.me/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="menu-item"
-        >
-
+        <a href="https://t.me/" target="_blank"
+           rel="noopener noreferrer" class="menu-item">
             <div class="icon">
                 <svg viewBox="0 0 24 24">
                     <path d="M22 3L2 11L10 14L13 22L22 3Z"/>
                     <path d="M10 14L22 3"/>
                 </svg>
             </div>
-
             <div class="separator"></div>
-
             <span class="menu-text">TELEGRAM</span>
             <span class="arrow">›</span>
-
         </a>
 
-        <!-- ANON -->
-
         <a href="#anon" class="menu-item">
-
             <div class="icon">
                 <svg viewBox="0 0 24 24">
                     <path d="M4 17L17 4L21 8L8 21H4Z"/>
@@ -605,12 +549,9 @@ body {
                     <path d="M4 21L3 22"/>
                 </svg>
             </div>
-
             <div class="separator"></div>
-
             <span class="menu-text">ANON</span>
             <span class="arrow">›</span>
-
         </a>
 
     </nav>
@@ -618,29 +559,12 @@ body {
     <!-- ДЕКОРАТИВНЫЕ ВОЛНЫ -->
 
     <div class="waves">
-
         <svg viewBox="0 0 450 250">
-
-            <path d="M0 220 C60 180 65 130 120 160
-                     C155 180 165 100 220 120
-                     C270 140 280 60 340 90
-                     C380 110 400 40 450 20"/>
-
-            <path d="M0 250 C70 200 95 160 145 185
-                     C195 210 210 125 265 145
-                     C315 165 340 80 385 110
-                     C410 125 430 75 450 60"/>
-
-            <path d="M15 195 C70 160 90 115 125 130
-                     C165 145 180 70 220 85
-                     C265 100 290 35 330 55"/>
-
-            <path d="M80 240 C130 195 155 190 185 200
-                     C235 220 260 155 305 170
-                     C350 185 370 135 430 130"/>
-
+            <path d="M0 220 C60 180 65 130 120 160 C155 180 165 100 220 120 C270 140 280 60 340 90 C380 110 400 40 450 20"/>
+            <path d="M0 250 C70 200 95 160 145 185 C195 210 210 125 265 145 C315 165 340 80 385 110 C410 125 430 75 450 60"/>
+            <path d="M15 195 C70 160 90 115 125 130 C165 145 180 70 220 85 C265 100 290 35 330 55"/>
+            <path d="M80 240 C130 195 155 190 185 200 C235 220 260 155 305 170 C350 185 370 135 430 130"/>
         </svg>
-
     </div>
 
     <div class="bottom-lines">
@@ -650,8 +574,6 @@ body {
     </div>
 
 </main>
-
-<!-- РАЗДЕЛЫ -->
 
 <section id="about" class="content-section">
     <h2>ABOUT US</h2>
