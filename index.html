@@ -4,10 +4,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>SHADOW & WHISPER</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap');
+
 * {
     margin: 0;
     padding: 0;
@@ -20,219 +21,437 @@ html {
 
 body {
     min-height: 100vh;
-    background: #000;
-    color: #fff;
-    font-family: Arial, sans-serif;
-    overflow-x: hidden;
+    background: #080808;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
 }
 
 /* ФОНОВОЕ ИЗОБРАЖЕНИЕ */
+
 .background {
     position: fixed;
     inset: 0;
+    z-index: -2;
+
     background-image:
         linear-gradient(
-            to right,
-            rgba(0,0,0,0.02) 35%,
-            rgba(0,0,0,0.35) 100%
+            90deg,
+            transparent 35%,
+            rgba(0,0,0,0.2) 55%,
+            rgba(0,0,0,0.5) 100%
         ),
         url("./IMG_20261224_211438.png");
 
-    background-position: center;
     background-size: cover;
+    background-position: center center;
     background-repeat: no-repeat;
-    z-index: -2;
 }
 
 /* ПРАВАЯ ПАНЕЛЬ */
-.menu-panel {
+
+.panel {
     position: relative;
     margin-left: auto;
+    margin-right: 1%;
     width: 49%;
     min-height: 100vh;
-    padding: 20px 15px;
+
+    padding: 55px 28px 40px;
 
     background:
-        radial-gradient(
-            #777 0.6px,
-            transparent 0.8px
-        ),
-        rgba(0,0,0,0.78);
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.17),
+            rgba(20,20,20,0.75) 45%,
+            rgba(0,0,0,0.55)
+        );
 
-    background-size: 4px 4px, auto;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
 
-    border-left: 1px solid rgba(255,255,255,0.25);
-    backdrop-filter: blur(3px);
+    border: 2px solid rgba(255,255,255,0.8);
+    border-radius: 35px 35px 0 0;
+
+    overflow: hidden;
+}
+
+/* ДЕКОРАТИВНЫЕ ПОЛОСЫ */
+
+.top-lines {
+    position: absolute;
+    top: 12px;
+    right: 30px;
+    display: flex;
+    gap: 7px;
+}
+
+.top-lines span {
+    display: block;
+    width: 17px;
+    height: 7px;
+    background: white;
+    transform: skew(-35deg);
 }
 
 /* ШАПКА */
+
 .header {
     display: flex;
     align-items: center;
-    gap: 12px;
-    padding-bottom: 15px;
-
-    border-bottom: 1px solid
-        rgba(255,255,255,0.4);
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 20px;
 }
 
-/* АВАТАР */
+/* АВАТАРКА */
+
 .avatar {
-    width: 85px;
-    height: 85px;
+    width: clamp(75px, 11vw, 135px);
+    height: clamp(75px, 11vw, 135px);
 
     border-radius: 50%;
     object-fit: cover;
 
-    border: 2px solid white;
+    border: 3px solid white;
+    box-shadow: 0 0 16px rgba(255,255,255,0.5);
+
     filter: grayscale(100%);
 }
 
 /* НАЗВАНИЕ */
-.site-title {
-    font-size: clamp(17px, 3vw, 35px);
-    font-weight: 900;
-    font-style: italic;
-    letter-spacing: 2px;
-    line-height: 1.15;
+
+.brand {
+    border-left: 2px solid white;
+    padding-left: 20px;
 }
 
-/* МЕНЮ */
+.brand h1 {
+    font-family: 'Caveat', cursive;
+    font-size: clamp(27px, 4vw, 48px);
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* ПОДПИСЬ */
+
+.subtitle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 13px;
+
+    margin: 25px 0 30px;
+
+    font-size: clamp(9px, 1.4vw, 15px);
+    letter-spacing: 5px;
+    white-space: nowrap;
+}
+
+.subtitle::before,
+.subtitle::after {
+    content: "";
+    height: 1px;
+    background: white;
+    flex: 1;
+}
+
+/* ЗВЕЗДА */
+
+.star-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 32px;
+}
+
+.star-divider::before,
+.star-divider::after {
+    content: "";
+    height: 1px;
+    background: rgba(255,255,255,0.8);
+    flex: 1;
+}
+
+.star {
+    font-size: 32px;
+    padding: 0 10px;
+}
+
+/* КНОПКИ */
+
 .menu {
     display: flex;
     flex-direction: column;
-    margin-top: 15px;
+    gap: 17px;
+    position: relative;
+    z-index: 2;
 }
 
-/* ПУНКТЫ МЕНЮ */
 .menu-item {
+    height: 93px;
+
     display: flex;
     align-items: center;
-    gap: 18px;
 
-    min-height: 105px;
-    padding: 12px;
+    padding: 0 22px;
 
     color: white;
     text-decoration: none;
 
-    font-size: clamp(13px, 2vw, 25px);
-    font-weight: bold;
-    letter-spacing: 1px;
+    border: 2px solid rgba(255,255,255,0.65);
+    border-radius: 19px;
 
-    border: 1px solid transparent;
-    border-bottom: 1px solid
-        rgba(255,255,255,0.08);
+    background:
+        linear-gradient(
+            120deg,
+            rgba(255,255,255,0.17),
+            rgba(0,0,0,0.3)
+        );
 
-    transition: all 0.3s ease;
+    box-shadow:
+        inset 0 0 15px rgba(255,255,255,0.08),
+        0 4px 12px rgba(0,0,0,0.35);
+
+    transition: 0.3s ease;
 }
 
-/* АНИМАЦИЯ */
+/* ЭФФЕКТ НАВЕДЕНИЯ */
+
 .menu-item:hover {
-    background: rgba(255,255,255,0.13);
+    transform: translateX(5px) scale(1.015);
 
-    border: 1px solid
-        rgba(255,255,255,0.6);
+    border-color: white;
 
-    transform: translateX(-5px);
+    background: rgba(255,255,255,0.24);
+
+    box-shadow:
+        0 0 17px rgba(255,255,255,0.35),
+        inset 0 0 15px rgba(255,255,255,0.15);
 }
 
 /* ИКОНКИ */
-.menu-icon {
-    width: 52px;
-    height: 52px;
 
+.icon {
+    width: 48px;
+    height: 48px;
     flex-shrink: 0;
+}
 
+.icon svg {
+    width: 100%;
+    height: 100%;
     fill: white;
     stroke: white;
-    stroke-width: 1.8;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* РАЗДЕЛИТЕЛЬ В КНОПКАХ */
+
+.separator {
+    width: 2px;
+    height: 45px;
+    background: white;
+    opacity: 0.8;
+    margin: 0 25px;
+}
+
+/* ТЕКСТ КНОПОК */
+
+.menu-text {
+    font-size: clamp(13px, 2vw, 23px);
+    font-weight: 700;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+/* СТРЕЛКА */
+
+.arrow {
+    margin-left: auto;
+    font-size: 35px;
+    font-weight: 300;
+    transition: 0.3s;
+}
+
+.menu-item:hover .arrow {
+    transform: translateX(5px);
+}
+
+/* ДЕКОРАТИВНЫЕ ВОЛНЫ */
+
+.waves {
+    position: relative;
+    width: 115%;
+    margin-left: -7%;
+    margin-top: 85px;
+    opacity: 0.9;
+    pointer-events: none;
+}
+
+.waves svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.waves path {
+    fill: none;
+    stroke: white;
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+/* НИЖНИЕ ПОЛОСЫ */
+
+.bottom-lines {
+    position: absolute;
+    bottom: 10px;
+    right: 25px;
+    display: flex;
+    gap: 7px;
+}
+
+.bottom-lines span {
+    width: 17px;
+    height: 7px;
+    background: white;
+    transform: skew(-35deg);
 }
 
 /* СЕКЦИИ */
+
 .content-section {
-    min-height: 250px;
-    padding: 35px 20px;
-
-    color: white;
-    background: rgba(0,0,0,0.9);
-
-    border-top: 1px solid
-        rgba(255,255,255,0.3);
+    min-height: 300px;
+    padding: 45px 25px;
+    background: rgba(0,0,0,0.95);
+    border-top: 1px solid #777;
+    scroll-margin-top: 15px;
 }
 
 .content-section h2 {
-    margin-bottom: 15px;
-    font-size: 23px;
-    font-style: italic;
+    font-size: 25px;
+    margin-bottom: 20px;
+    letter-spacing: 3px;
 }
 
 .content-section p {
     color: #ccc;
-    line-height: 1.6;
+    line-height: 1.8;
 }
 
-/* ТЕЛЕФОНЫ */
+/* МОБИЛЬНАЯ ВЕРСИЯ */
+
 @media (max-width: 600px) {
 
-    .menu-panel {
-        width: 52%;
-        padding: 15px 7px;
+    .background {
+        background-position: 35% center;
+    }
+
+    .panel {
+        width: 50%;
+        margin-right: 0;
+        padding: 65px 10px 30px;
+        border-radius: 25px 25px 0 0;
     }
 
     .header {
-        gap: 7px;
-        padding-bottom: 12px;
+        gap: 10px;
     }
 
     .avatar {
-        width: 58px;
-        height: 58px;
+        width: 65px;
+        height: 65px;
     }
 
-    .site-title {
-        font-size: 17px;
+    .brand {
+        padding-left: 10px;
+    }
+
+    .brand h1 {
+        font-size: clamp(20px, 5vw, 30px);
+    }
+
+    .subtitle {
+        letter-spacing: 2px;
+        gap: 5px;
+        font-size: 8px;
+        margin: 20px 0;
+    }
+
+    .star-divider {
+        margin-bottom: 22px;
+    }
+
+    .menu {
+        gap: 11px;
+    }
+
+    .menu-item {
+        height: 65px;
+        padding: 0 8px;
+        border-radius: 13px;
+        border-width: 1.5px;
+    }
+
+    .icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .separator {
+        height: 30px;
+        margin: 0 9px;
+        width: 1px;
+    }
+
+    .menu-text {
+        font-size: clamp(9px, 2.5vw, 13px);
         letter-spacing: 0.5px;
     }
 
-    .menu-item {
-        min-height: 88px;
-        gap: 9px;
-        padding: 7px 4px;
-
-        font-size: clamp(11px, 3vw, 15px);
-        letter-spacing: 0;
+    .arrow {
+        font-size: 25px;
     }
 
-    .menu-icon {
-        width: 35px;
-        height: 35px;
+    .waves {
+        margin-top: 60px;
     }
 }
 
-/* ОЧЕНЬ УЗКИЕ ЭКРАНЫ */
 @media (max-width: 360px) {
-    .menu-panel {
-        width: 57%;
+    .panel {
+        width: 54%;
+        padding-left: 7px;
+        padding-right: 7px;
     }
 
     .avatar {
-        width: 48px;
-        height: 48px;
+        width: 53px;
+        height: 53px;
     }
 
-    .site-title {
-        font-size: 14px;
+    .brand h1 {
+        font-size: 19px;
     }
 
     .menu-item {
-        font-size: 11px;
-        gap: 6px;
+        height: 58px;
     }
 
-    .menu-icon {
-        width: 30px;
-        height: 30px;
+    .icon {
+        width: 25px;
+        height: 25px;
+    }
+
+    .separator {
+        margin: 0 6px;
+    }
+
+    .menu-text {
+        font-size: 9px;
     }
 }
 
@@ -241,96 +460,141 @@ body {
 
 <body>
 
-<!-- ФОН -->
 <div class="background"></div>
 
-<!-- ОСНОВНАЯ ПАНЕЛЬ -->
-<main class="menu-panel">
+<main class="panel">
+
+    <div class="top-lines">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
 
     <!-- ШАПКА -->
+
     <header class="header">
 
         <img
-    src="./Picsart_26-12-24_20-58-16-876.png"
-    class="avatar"
-    alt="Avatar"
->
+            src="./Picsart_26-12-24_20-58-16-876.png"
+            class="avatar"
+            alt="SHADOW avatar"
         >
 
-        <div class="site-title">
-            SHADOW &<br>
-            WHISPER
+        <div class="brand">
+            <h1>SHADOW &<br>WHISPER</h1>
         </div>
 
     </header>
 
+    <div class="subtitle">
+        PERSONAL WEBSITE
+    </div>
+
+    <div class="star-divider">
+        <span class="star">✦</span>
+    </div>
+
     <!-- МЕНЮ -->
+
     <nav class="menu">
 
         <!-- ABOUT US -->
+
         <a href="#about" class="menu-item">
 
-            <svg class="menu-icon" viewBox="0 0 24 24">
-                <path d="M3 11L12 3L21 11V21H14V14H10V21H3Z"/>
-            </svg>
+            <div class="icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M2 11L12 2L22 11"/>
+                    <path d="M5 10V21H19V10"/>
+                    <path d="M9 21V14H15V21"/>
+                </svg>
+            </div>
 
-            ABOUT US
+            <div class="separator"></div>
+
+            <span class="menu-text">ABOUT US</span>
+            <span class="arrow">›</span>
 
         </a>
 
         <!-- ADMINS -->
+
         <a href="#admins" class="menu-item">
 
-            <svg class="menu-icon" viewBox="0 0 24 24">
-                <circle cx="12" cy="7" r="4"/>
-                <path d="M4 21V19C4 14 8 12 12 12C16 12 20 14 20 19V21Z"/>
-            </svg>
+            <div class="icon">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="7" r="4"/>
+                    <path d="M4 21V19C4 15 7 12 12 12C17 12 20 15 20 19V21Z"/>
+                </svg>
+            </div>
 
-            ADMINS
+            <div class="separator"></div>
+
+            <span class="menu-text">ADMINS</span>
+            <span class="arrow">›</span>
 
         </a>
 
         <!-- TRAINEESHIP -->
+
         <a href="#traineeship" class="menu-item">
 
-            <svg class="menu-icon" viewBox="0 0 24 24">
-                <circle cx="9" cy="7" r="4"/>
-                <path d="M2 21V19C2 15 5 13 9 13C13 13 16 15 16 19V21Z"/>
-                <circle cx="19" cy="18" r="4"/>
-                <path d="M17 18H21M19 16V20"/>
-            </svg>
+            <div class="icon">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M2 21V19C2 15 5 13 9 13C13 13 16 15 16 19V21Z"/>
+                    <circle cx="19" cy="18" r="4"/>
+                    <path d="M19 15.5V20.5M16.5 18H21.5"/>
+                </svg>
+            </div>
 
-            TRAINEESHIP
+            <div class="separator"></div>
+
+            <span class="menu-text">TRAINEESHIP</span>
+            <span class="arrow">›</span>
 
         </a>
 
         <!-- RULES -->
+
         <a href="#rules" class="menu-item">
 
-            <svg class="menu-icon" viewBox="0 0 24 24">
-                <path d="M3 10V14H7L17 20V4L7 10Z"/>
-                <path d="M7 14L9 21H12L10 16"/>
-                <path d="M19 9L22 7M19 15L22 17M19 12H23"/>
-            </svg>
+            <div class="icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M2 9V15H7L17 21V3L7 9Z"/>
+                    <path d="M7 15L9 22H12L10 17"/>
+                    <path d="M19 8L22 6M19 16L22 18M20 12H23"/>
+                </svg>
+            </div>
 
-            RULES
+            <div class="separator"></div>
+
+            <span class="menu-text">RULES</span>
+            <span class="arrow">›</span>
 
         </a>
 
         <!-- PATENT -->
+
         <a href="#patent" class="menu-item">
 
-            <svg class="menu-icon" viewBox="0 0 24 24">
-                <path d="M9 2H15L14 8H10Z"/>
-                <path d="M10 8V13L5 18V21H19V18L14 13V8"/>
-                <path d="M8 16H16"/>
-            </svg>
+            <div class="icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M9 2H15L14 8H10Z"/>
+                    <path d="M10 8V13L5 18V21H19V18L14 13V8"/>
+                    <path d="M12 13V22"/>
+                </svg>
+            </div>
 
-            PATENT
+            <div class="separator"></div>
+
+            <span class="menu-text">PATENT</span>
+            <span class="arrow">›</span>
 
         </a>
 
         <!-- TELEGRAM -->
+
         <a
             href="https://t.me/"
             target="_blank"
@@ -338,32 +602,78 @@ body {
             class="menu-item"
         >
 
-            <svg class="menu-icon" viewBox="0 0 24 24">
-                <path d="M22 3L2 11L10 14L13 22L22 3Z"/>
-                <path d="M10 14L22 3"/>
-            </svg>
+            <div class="icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M22 3L2 11L10 14L13 22L22 3Z"/>
+                    <path d="M10 14L22 3"/>
+                </svg>
+            </div>
 
-            TELEGRAM
+            <div class="separator"></div>
+
+            <span class="menu-text">TELEGRAM</span>
+            <span class="arrow">›</span>
 
         </a>
 
         <!-- ANON -->
+
         <a href="#anon" class="menu-item">
 
-            <svg class="menu-icon" viewBox="0 0 24 24">
-                <path d="M4 17L17 4L21 8L8 21H4Z"/>
-                <path d="M14 7L18 11"/>
-            </svg>
+            <div class="icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M4 17L17 4L21 8L8 21H4Z"/>
+                    <path d="M14 7L18 11"/>
+                    <path d="M4 21L3 22"/>
+                </svg>
+            </div>
 
-            ANON
+            <div class="separator"></div>
+
+            <span class="menu-text">ANON</span>
+            <span class="arrow">›</span>
 
         </a>
 
     </nav>
 
+    <!-- ДЕКОРАТИВНЫЕ ВОЛНЫ -->
+
+    <div class="waves">
+
+        <svg viewBox="0 0 450 250">
+
+            <path d="M0 220 C60 180 65 130 120 160
+                     C155 180 165 100 220 120
+                     C270 140 280 60 340 90
+                     C380 110 400 40 450 20"/>
+
+            <path d="M0 250 C70 200 95 160 145 185
+                     C195 210 210 125 265 145
+                     C315 165 340 80 385 110
+                     C410 125 430 75 450 60"/>
+
+            <path d="M15 195 C70 160 90 115 125 130
+                     C165 145 180 70 220 85
+                     C265 100 290 35 330 55"/>
+
+            <path d="M80 240 C130 195 155 190 185 200
+                     C235 220 260 155 305 170
+                     C350 185 370 135 430 130"/>
+
+        </svg>
+
+    </div>
+
+    <div class="bottom-lines">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
 </main>
 
-<!-- РАЗДЕЛЫ САЙТА -->
+<!-- РАЗДЕЛЫ -->
 
 <section id="about" class="content-section">
     <h2>ABOUT US</h2>
